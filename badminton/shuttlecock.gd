@@ -12,6 +12,8 @@ var in_play := false
 func _ready() -> void:
 	add_to_group("shuttlecock")
 	body_entered.connect(_on_body_entered)
+	# TEMP
+	serve(Vector3(1.5, 1.35, 3.7))
 
 func serve(pos: Vector3) -> void:
 	# initialisation, linear + angular velocity, position

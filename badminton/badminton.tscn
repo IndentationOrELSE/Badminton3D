@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bt8twobx7ao7r"]
 
 [ext_resource type="Script" uid="uid://ciofsi6hdwc1a" path="res://player.gd" id="1_of53n"]
+[ext_resource type="Script" uid="uid://cudnsp4fqdygy" path="res://opponent.gd" id="2_l0los"]
+[ext_resource type="Script" uid="uid://duioifkp6ijmi" path="res://shuttlecock.gd" id="3_cmiif"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wm50y"]
 
@@ -17,7 +19,7 @@ transparency = 1
 albedo_color = Color(1, 1, 1, 0.5529412)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_51err"]
-size = Vector3(0.16524506, 1, 1)
+size = Vector3(1.0044813, 1, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n2818"]
 
@@ -55,7 +57,7 @@ mesh = SubResource("BoxMesh_2dim1")
 surface_material_override/0 = SubResource("StandardMaterial3D_of53n")
 
 [node name="NetCollision" type="CollisionShape3D" parent="Net" unique_id=567914678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013961792, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0041918755, 0, 0)
 shape = SubResource("BoxShape3D_51err")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=674464821]
@@ -78,9 +80,11 @@ collision_mask = 4
 transform = Transform3D(4.8, 0, 0, 0, 4.8, 0, 0, 0, 4.8, 0, 0, 0)
 shape = SubResource("SphereShape3D_n2818")
 
-[node name="Opponent" type="CharacterBody3D" parent="." unique_id=702022953]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, -6)
+[node name="Opponent" type="CharacterBody3D" parent="." unique_id=702022953 node_paths=PackedStringArray("shuttle")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.08, -6)
 collision_layer = 2
+script = ExtResource("2_l0los")
+shuttle = NodePath("../Shuttlecock")
 
 [node name="OpponentCollision" type="CollisionShape3D" parent="Opponent" unique_id=1072816527]
 shape = SubResource("CapsuleShape3D_n2818")
@@ -90,7 +94,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="RacketCollision" type="CollisionShape3D" parent="Opponent/RacketRange" unique_id=2086950644]
-transform = Transform3D(4.8, 0, 0, 0, 4.8, 0, 0, 0, 4.8, 0, 0, 0)
+transform = Transform3D(4.8, 0, 0, 0, 4.8, 0, 0, 0, 4.8, 0, -1.205, 0)
 shape = SubResource("SphereShape3D_cmiif")
 
 [node name="Shuttlecock" type="RigidBody3D" parent="." unique_id=1339474256 groups=["shuttlecock"]]
@@ -103,6 +107,7 @@ continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 4
 linear_damp = 2.0
+script = ExtResource("3_cmiif")
 
 [node name="ShuttleMesh" type="MeshInstance3D" parent="Shuttlecock" unique_id=706419806]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0, 0, 0)

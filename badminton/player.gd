@@ -1,15 +1,15 @@
 extends CharacterBody3D
 
 
-const SPEED = 3.5
-const MOUSE_SENSITIVITY = 0.003
-const JUMP_VELOCITY = 4
-const HIT_FORCE = 1
-const SMASH_MULTIPLIER = 1
-const SWING_COOLDOWN = 1
+const SPEED := 3.5
+const MOUSE_SENSITIVITY := 0.003
+const JUMP_VELOCITY := 4
+const HIT_FORCE := 12.0
+const SMASH_MULTIPLIER := 1.35
+const SWING_COOLDOWN := 1
 
 @onready var camera = $CAM
-@onready var racket_range = $RacketRange
+@onready var racket_range: Area3D = $RacketRange
 var swing_timer := 0
 
 # Called when the node enters the scene tree for the first time.
@@ -48,7 +48,22 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func swing_racket() -> void:
-	pass #swing racket
+	if swing_timer > 0.0:
+		return
+	swing_timer = SWING_COOLDOWN
+	
+	for body in racket_range.get_overlapping_bodies():
+		if body.is_in_group("shuttlecock"):
+			var dir: Vector3 = -camera.global_transform.basis.z
+			var force := HIT_FORCE
+			if is_on_floor():
+				dir.y += max(dir.y + 0.55, 0.25)
+			else:
+				dir.y -= 0.25
+				force *= SMASH_MULTIPLIER
+			
+			dir = dir.normalized()
+			body.apply_hit(dir, force, "player")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
