@@ -26,6 +26,11 @@ size = Vector3(1.0044813, 1, 1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_n2818"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cmiif"]
+radius = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_51err"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dim1"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_n2818"]
 bounce = 0.2
@@ -81,7 +86,7 @@ transform = Transform3D(4.8, 0, 0, 0, 4.8, 0, 0, 0, 4.8, 0, 0, 0)
 shape = SubResource("SphereShape3D_n2818")
 
 [node name="Opponent" type="CharacterBody3D" parent="." unique_id=702022953 node_paths=PackedStringArray("shuttle")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.08, -6)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.08, -4.051752)
 collision_layer = 2
 script = ExtResource("2_l0los")
 shuttle = NodePath("../Shuttlecock")
@@ -96,6 +101,11 @@ collision_mask = 4
 [node name="RacketCollision" type="CollisionShape3D" parent="Opponent/RacketRange" unique_id=2086950644]
 transform = Transform3D(4.8, 0, 0, 0, 4.8, 0, 0, 0, 4.8, 0, -1.205, 0)
 shape = SubResource("SphereShape3D_cmiif")
+
+[node name="opponent" type="MeshInstance3D" parent="Opponent" unique_id=722873815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45140326, 0)
+mesh = SubResource("CapsuleMesh_51err")
+surface_material_override/0 = SubResource("StandardMaterial3D_2dim1")
 
 [node name="Shuttlecock" type="RigidBody3D" parent="." unique_id=1339474256 groups=["shuttlecock"]]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 2.5, 0)
@@ -118,7 +128,7 @@ transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
 shape = SubResource("SphereShape3D_l0los")
 
 [node name="Light" type="DirectionalLight3D" parent="." unique_id=1873782081]
-transform = Transform3D(1, 0, 0, 0, -0.04309861, 0.9990708, 0, -0.9990708, -0.04309861, 0, 4.8398266, 0)
+transform = Transform3D(0.9589503, -0.023871768, -0.28256792, 0.26102066, 0.46374097, 0.84664786, 0.110827334, -0.8856492, 0.45093554, 0, 4.8398266, 6.6812353)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1615802185]
 

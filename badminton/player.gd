@@ -4,7 +4,7 @@ extends CharacterBody3D
 const SPEED := 3.5
 const MOUSE_SENSITIVITY := 0.003
 const JUMP_VELOCITY := 4
-const HIT_FORCE := 12.0
+const HIT_FORCE := 50.0
 const SMASH_MULTIPLIER := 1.35
 const SWING_COOLDOWN := 1
 
